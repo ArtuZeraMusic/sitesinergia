@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SinergIA - Framework de Desenvolvimento Assistido por IA</title>
+    <meta name="description" content="SinergIA: Um framework inovador para desenvolvimento de software assistido por inteligência artificial, projetado para o setor público brasileiro com foco em eficiência, governança, escalabilidade e qualidade.">
+    <meta name="keywords" content="SinergIA, IA, desenvolvimento, governo digital, framework, software">
+    <meta property="og:title" content="SinergIA - Framework de Desenvolvimento Assistido por IA">
+    <meta property="og:description" content="Transforme o desenvolvimento de software público com SinergIA. Onde pessoas e IA trabalham juntas.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #02193F;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #02193F, #1286C8);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .nav-logo-text {
+            font-weight: bold;
+            font-size: 1.125rem;
+            color: #02193F;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #02193F;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1286C8;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.65rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #9A1B1E;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #7a1517;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #02193F;
+            border: 2px solid #02193F;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(2, 25, 63, 0.05);
+        }
+
+        .btn-success {
+            background-color: #00A650;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #009040;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 5rem 0 8rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding: 8rem 0 12rem;
+            }
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, white, rgba(255, 255, 255, 0.8), transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 42rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: rgba(0, 166, 80, 0.1);
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 166, 80, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge span {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #00A650;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: #02193F;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(2, 25, 63, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 8rem 0;
+            }
+        }
+
+        .section-light {
+            background: linear-gradient(to bottom, white, #F8FAFB);
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, #02193F, #1286C8);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            color: inherit;
+        }
+
+        .section-title p {
+            font-size: 1.125rem;
+            opacity: 0.8;
+            max-width: 48rem;
+            margin: 1rem auto 0;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: white;
+            border-radius: 0.65rem;
+            padding: 2rem;
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card-icon-blue {
+            background-color: rgba(18, 134, 200, 0.1);
+            color: #1286C8;
+        }
+
+        .card-icon-green {
+            background-color: rgba(0, 166, 80, 0.1);
+            color: #00A650;
+        }
+
+        .card-icon-red {
+            background-color: rgba(154, 27, 30, 0.1);
+            color: #9A1B1E;
+        }
+
+        .card h3 {
+            color: #02193F;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: rgba(2, 25, 63, 0.7);
+            font-size: 0.95rem;
+        }
+
+        /* Image Styles */
+        .image-container {
+            background: linear-gradient(135deg, #02193F, #1286C8);
+            border-radius: 0.65rem;
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* List Styles */
+        .list-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .list-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .list-icon-success {
+            background-color: rgba(0, 166, 80, 0.1);
+            color: #00A650;
+        }
+
+        .list-icon-error {
+            background-color: rgba(154, 27, 30, 0.1);
+            color: #9A1B1E;
+        }
+
+        .list-text {
+            color: rgba(2, 25, 63, 0.7);
+        }
+
+        /* Form Styles */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-group {
+                flex-direction: row;
+            }
+        }
+
+        .form-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input::placeholder {
+            color: rgba(2, 25, 63, 0.5);
+        }
+
+        .form-input:focus {
+            outline: none;
+            ring: 2px solid #1286C8;
+            box-shadow: 0 0 0 2px #1286C8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #02193F;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h4 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-divider {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 4rem;
+        }
+
+        .opacity-70 {
+            opacity: 0.7;
+        }
+
+        .max-w-3xl {
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Success Message */
+        .success-message {
+            background-color: rgba(0, 166, 80, 0.2);
+            border: 1px solid #00A650;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            color: white;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .event-info-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .event-info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .event-info-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .event-info-item p:first-child {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-info-item p:last-child {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <div class="nav-logo-icon">S</div>
+                    <span class="nav-logo-text">SinergIA</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#sobre">Sobre</a>
+                    <a href="#problema">Problema</a>
+                    <a href="#solucao">Solução</a>
+                    <a href="#evento">Evento</a>
+                </div>
+                <button class="btn btn-primary" onclick="document.getElementById('evento').scrollIntoView({behavior: 'smooth'})">Inscrever-se</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663037320684/E3Z8yXEC8kFjTyCMUr6UCP/sinergia-hero-bg-pt-bzUQ99gUfaBvQkmtWv2eWJ.webp" alt="Hero Background">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>✓ Transformação Digital do Governo</span>
+                </div>
+                <h1 class="hero-title">SinergIA: Onde Pessoas e IA Trabalham Juntas</h1>
+                <p class="hero-subtitle">Um framework inovador para desenvolvimento de software assistido por inteligência artificial, projetado para o setor público brasileiro com foco em eficiência, governança, escalabilidade e qualidade.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('evento').scrollIntoView({behavior: 'smooth'})">Participe do Evento →</button>
+                    <button class="btn btn-secondary">Saiba Mais</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que é SinergIA -->
+    <section id="sobre" class="section-light">
+        <div class="container">
+            <div class="section-title max-w-3xl">
+                <h2>O que é SinergIA?</h2>
+                <p>SinergIA é um <strong>Framework de Desenvolvimento Assistido por IA</strong>, um referencial operacional e de governança que estrutura o desenvolvimento, prototipagem e sustentação de sistemas. Ele integra a atuação de pessoas e inteligência artificial para otimizar a produção de sistemas, garantindo maior velocidade, padronização, rastreabilidade, geração contínua de evidências, qualidade, conformidade institucional e aderência às exigências de segurança da informação.</p>
+            </div>
+
+            <div class="grid-3 mt-4">
+                <div class="card">
+                    <div class="card-icon card-icon-blue">⚡</div>
+                    <h3>Velocidade</h3>
+                    <p>Atuação integrada entre pessoas e IA para otimizar a produção de sistemas com maior rapidez.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-green">🔒</div>
+                    <h3>Governança</h3>
+                    <p>Rastreabilidade integral, validação multi-IA e supervisão humana estruturada em cada etapa.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-red">📈</div>
+                    <h3>Qualidade</h3>
+                    <p>Conformidade institucional e aderência às exigências de segurança e proteção de dados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Problema -->
+    <section id="problema">
+        <div class="container">
+            <div class="section-title max-w-3xl">
+                <h2>Os Desafios do Desenvolvimento Público</h2>
+                <p>O desenvolvimento de software no setor público enfrenta desafios significativos que resultam em lentidão, retrabalho e baixa qualidade.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663037320684/E3Z8yXEC8kFjTyCMUr6UCP/sinergia-problem-solution-pt-C5hNDFiNJ5mFd25ewCMmFu.webp" alt="Problema vs Solução">
+            </div>
+
+            <div class="grid-2 mt-4">
+                <div>
+                    <h3>Problemas Atuais</h3>
+                    <div class="mt-4">
+                        <div class="list-item">
+                            <div class="list-icon list-icon-error">✕</div>
+                            <span class="list-text">Lentidão e burocracia excessiva</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-error">✕</div>
+                            <span class="list-text">Retrabalho e baixa qualidade</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-error">✕</div>
+                            <span class="list-text">Falta de padronização</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-error">✕</div>
+                            <span class="list-text">Perda de rastreabilidade</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-error">✕</div>
+                            <span class="list-text">Dependência de profissionais específicos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Soluções SinergIA</h3>
+                    <div class="mt-4">
+                        <div class="list-item">
+                            <div class="list-icon list-icon-success">✓</div>
+                            <span class="list-text">Automação de tarefas repetitivas</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-success">✓</div>
+                            <span class="list-text">Validação cruzada multi-IA</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-success">✓</div>
+                            <span class="list-text">Padronização nacional</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-success">✓</div>
+                            <span class="list-text">Rastreabilidade integral</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon list-icon-success">✓</div>
+                            <span class="list-text">Supervisão humana assistida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A Solução -->
+    <section id="solucao" class="section-light">
+        <div class="container">
+            <div class="section-title max-w-3xl">
+                <h2>Como Funciona</h2>
+                <p>SinergIA estrutura o processo de desenvolvimento com IA em papéis definidos, artefatos padronizados e validação cruzada entre engines.</p>
+            </div>
+
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663037320684/E3Z8yXEC8kFjTyCMUr6UCP/sinergia-collaboration-pt-nhF5gTEjQ8kqZu2QUVBxbs.webp" alt="Colaboração Pessoas e IA" style="width: 100%; height: auto; border-radius: 0.65rem; margin-bottom: 4rem;">
+
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-icon card-icon-blue">💡</div>
+                    <h3>Especificação</h3>
+                    <p>Requisitos estruturados e validados</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-blue">📊</div>
+                    <h3>Prototipação</h3>
+                    <p>Validação rápida de conceitos</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-blue">👥</div>
+                    <h3>Implementação</h3>
+                    <p>Desenvolvimento com supervisão</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-blue">🔒</div>
+                    <h3>Governança</h3>
+                    <p>Rastreabilidade e conformidade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section>
+        <div class="container">
+            <div class="section-title max-w-3xl">
+                <h2>Diferenciais do SinergIA</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="background: linear-gradient(135deg, #F8FAFB, white);">
+                    <h3>Desenvolvimento Assistido por IA</h3>
+                    <p>Atuação integrada entre pessoas e inteligência artificial para otimizar a produção.</p>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, #F8FAFB, white);">
+                    <h3>Padronização Nacional</h3>
+                    <p>Modelo estruturado e consistente para todo o setor público brasileiro.</p>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, #F8FAFB, white);">
+                    <h3>Redução de Custos</h3>
+                    <p>Otimização de processos e automação de tarefas repetitivas.</p>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, #F8FAFB, white);">
+                    <h3>Aumento de Qualidade</h3>
+                    <p>Validação cruzada por múltiplas engines e supervisão humana assistida.</p>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, #F8FAFB, white);">
+                    <h3>Governança e Rastreabilidade</h3>
+                    <p>Todo artefato, decisão e evidência rastreável desde a origem até o efeito final.</p>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, #F8FAFB, white);">
+                    <h3>Validação Multi-IA</h3>
+                    <p>Conteúdo gerado por IA validado por outra engine em contexto distinto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Para Quem É -->
+    <section class="section-light">
+        <div class="container">
+            <div class="section-title max-w-3xl">
+                <h2>Para Quem É SinergIA?</h2>
+                <p>SinergIA foi desenvolvido para equipes que buscam modernizar o desenvolvimento de software no setor público.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-icon card-icon-blue">👥</div>
+                    <h3>Órgãos Públicos</h3>
+                    <p>Que buscam modernizar e otimizar seus processos de desenvolvimento.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-blue">🔒</div>
+                    <h3>Equipes de TI</h3>
+                    <p>Que desenvolvem sistemas com uso intensivo de IA e precisam de rastreabilidade.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-blue">📈</div>
+                    <h3>Gestores</h3>
+                    <p>Que precisam verificar como a IA foi usada e quais evidências existem.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon card-icon-blue">⚡</div>
+                    <h3>Desenvolvedores</h3>
+                    <p>Que buscam um modelo de trabalho mais eficiente com maior qualidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evento -->
+    <section id="evento" class="section-dark">
+        <div class="container">
+            <div class="section-title max-w-3xl">
+                <div class="hero-badge" style="background-color: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); margin: 0 auto 1.5rem;">
+                    <span style="color: white;">Evento Exclusivo</span>
+                </div>
+                <h2 style="color: white;">Lançamento Oficial do SinergIA</h2>
+                <p style="color: rgba(255, 255, 255, 0.8);">Descubra como o SinergIA está revolucionando o desenvolvimento de software no setor público, combinando a inteligência humana com o poder da IA para criar soluções mais eficientes, seguras e transparentes.</p>
+            </div>
+
+            <div class="event-info-box">
+                <div class="event-info-grid">
+                    <div class="event-info-item">
+                        <p>Data</p>
+                        <p>11 de Abril de 2026</p>
+                    </div>
+                    <div class="event-info-item">
+                        <p>Horário</p>
+                        <p>14:00</p>
+                    </div>
+                    <div class="event-info-item">
+                        <p>Local</p>
+                        <p>Sede do Ibama + Online</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Inscrição realizada com sucesso! Verifique seu email.
+            </div>
+
+            <form onsubmit="handleEventSignup(event)" style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Seu email" id="emailInput" required style="background-color: white; color: #02193F;">
+                    <button type="submit" class="btn btn-success">Inscrever-se</button>
+                </div>
+            </form>
+
+            <div class="grid-3" style="margin-top: 3rem; padding-top: 3rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                <div>
+                    <h4 style="font-weight: bold; margin-bottom: 0.5rem;">O que você vai aprender</h4>
+                    <p style="font-size: 0.875rem; opacity: 0.8;">Visão geral do framework e suas aplicações práticas no setor público.</p>
+                </div>
+                <div>
+                    <h4 style="font-weight: bold; margin-bottom: 0.5rem;">Networking</h4>
+                    <p style="font-size: 0.875rem; opacity: 0.8;">Conecte-se com especialistas e líderes do setor público e tecnologia.</p>
+                </div>
+                <div>
+                    <h4 style="font-weight: bold; margin-bottom: 0.5rem;">Recursos Exclusivos</h4>
+                    <p style="font-size: 0.875rem; opacity: 0.8;">Acesso antecipado ao framework e documentação completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section>
+        <div class="container text-center">
+            <h2>Pronto para Transformar o Desenvolvimento Público?</h2>
+            <p style="font-size: 1.125rem; color: rgba(2, 25, 63, 0.7); margin-bottom: 2rem; max-width: 42rem; margin-left: auto; margin-right: auto;">Não perca a oportunidade de estar na vanguarda da inovação no setor público. Garanta sua vaga no evento de lançamento do SinergIA.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('evento').scrollIntoView({behavior: 'smooth'})">Inscrever-se Agora →</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="nav-logo" style="margin-bottom: 1rem;">
+                        <div class="nav-logo-icon">S</div>
+                        <span class="nav-logo-text" style="color: white;">SinergIA</span>
+                    </div>
+                    <p style="font-size: 0.875rem; opacity: 0.8;">Framework de Desenvolvimento Assistido por IA para o setor público brasileiro.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Produto</h4>
+                    <ul>
+                        <li><a href="#">Documentação</a></li>
+                        <li><a href="#">Repositório</a></li>
+                        <li><a href="#">Roadmap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Guias</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><a href="mailto:contato@sinergia.dev.br">contato@sinergia.dev.br</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider">
+                <p style="font-size: 0.875rem;">© 2026 SinergIA. Todos os direitos reservados.</p>
+                <div>
+                    <a href="#" style="margin-right: 2rem;">Política de Privacidade</a>
+                    <a href="#" style="margin-right: 2rem;">Termos de Uso</a>
+                    <a href="#">Acessibilidade</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Baixe o Framework Completo</p>
+                <button class="btn btn-success">📥 Baixar Framework (PDF)</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleEventSignup(event) {
+            event.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            if (email) {
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.add('show');
+                document.getElementById('emailInput').value = '';
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>

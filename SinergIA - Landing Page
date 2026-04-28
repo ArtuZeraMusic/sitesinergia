@@ -1,0 +1,95 @@
+# SinergIA - Landing Page
+
+Landing page oficial do **SinergIA**, um framework inovador para desenvolvimento de software assistido por inteligência artificial, projetado para o setor público brasileiro.
+
+## 📋 Sobre o Projeto
+
+SinergIA é um referencial operacional e de governança que estrutura o desenvolvimento, prototipagem e sustentação de sistemas, integrando a atuação de pessoas e inteligência artificial para otimizar a produção de sistemas com:
+
+- ⚡ **Velocidade** - Atuação integrada entre pessoas e IA
+
+- 🔒 **Governança** - Rastreabilidade integral e validação multi-IA
+
+- 📈 **Qualidade** - Conformidade institucional e segurança
+
+## 🚀 Como Usar
+
+### Localmente
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/ArtuZeraMusic/sitesinergia.git
+cd sitesinergia
+```
+
+1. Abra o arquivo `index.html` no seu navegador:
+
+```bash
+open index.html
+```
+
+Ou simplesmente arraste o arquivo para o navegador.
+
+### Deploy no Netlify
+
+1. Faça login no [Netlify](https://netlify.com)
+
+1. Clique em "New site from Git"
+
+1. Conecte seu repositório GitHub
+
+1. Netlify fará o deploy automático
+
+1. Seu site estará online em poucos segundos!
+
+## 📁 Estrutura do Projeto
+
+```
+sitesinergia/
+├── index.html          # Página principal (único arquivo HTML)
+├── README.md           # Este arquivo
+├── .gitignore          # Arquivos a ignorar no Git
+└── netlify.toml        # Configuração do Netlify (opcional)
+```
+
+## 🎨 Características
+
+- ✅ Design responsivo (mobile, tablet, desktop)
+
+- ✅ Imagens de alta qualidade em português brasileiro
+
+- ✅ Paleta de cores SinergIA completa
+
+- ✅ Tipografia profissional (Playfair Display + Inter)
+
+- ✅ Formulário de inscrição funcional
+
+- ✅ Navegação suave com scroll
+
+- ✅ Otimizado para SEO
+
+- ✅ Arquivo único (sem dependências externas)
+
+## 📅 Evento de Lançamento
+
+**Data:** 11 de Abril de 2026**Horário:** 14:00**Local:** Sede do Ibama + Online
+
+## 🔗 Links Importantes
+
+- [Documentação do SinergIA](https://docs.sinergia.dev.br)
+
+- [Repositório Principal](https://github.com/sinergia)
+
+- [Site Oficial](https://sinergia.dev.br)
+
+## 📝 Licença
+
+Este projeto é licenciado sob a MIT License - veja o arquivo LICENSE para detalhes.
+
+## 👨‍💻 Autor
+
+Criado com ❤️ para o setor público brasileiro.
+
+---
+
